@@ -5,6 +5,7 @@
 # dnf5 copr enable -y mdwagner/mutter
 dnf5 copr enable -y ublue-os/bazzite
 dnf5 copr enable -y ublue-os/bazzite-multilib
+dnf5 copr enable -y @xr-sig/xrizer
 
 ## Remove Bazzite's package version lock
 # dnf5 versionlock delete package

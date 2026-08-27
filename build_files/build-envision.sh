@@ -2,10 +2,10 @@
 
 ## Remove Bazzite Version Locks
 dnf5 versionlock delete \
-    bluez \
-    bluez-cups \
-    bluez-libs \
-    bluez-obexd \
+    terra-bluez \
+    terra-bluez-cups \
+    terra-bluez-libs \
+    terra-bluez-obexd \
     mesa-dri-drivers \
     mesa-filesystem \
     mesa-libEGL \
@@ -31,29 +31,43 @@ dnf5 install -y \
 
 ## Install Developer Packages
 dnf5 install -y \
+    libdrm-devel \
     SDL3-devel
 
-## Install Envision Dependencies From Fedora Multimedia
+## Install Envision WiVRn Dependencies From Fedora Multimedia
 dnf5 install -y \
     --enable-repo="fedora-multimedia" \
     ffmpeg-devel \
     x264-devel
 
-## Install Envision Dependencies From Terra Mesa
+## Install Envision Monado Dependencies From Terra Extras
+dnf5 install -y \
+    --enable-repo="terra-extras" \
+    terra-bluez-libs-devel
+
+## Install WMR Dependencies From Terra Mesa
 dnf5 install -y \
     --enable-repo="terra-mesa" \
     mesa-libEGL-devel \
     mesa-libgbm-devel \
     mesa-libGL-devel
 
-## Install Envision Packages
+## Install WMR Dependencies
 dnf5 install -y \
-    envision-wivrn \
-    envision-monado \
-    `# WMR` \
     fmt-devel \
     glew-devel \
     gtest-devel \
     jq \
     lz4-devel \
     tbb-devel
+
+## Install Envision Packages
+dnf5 install -y \
+    envision \
+    envision-monado \
+    `#envision-wivrn` \
+    envision-xrizer \
+    monado \
+    wivrn \
+    xrizer \
+    xr-hardware
